@@ -10,10 +10,16 @@
 - keine Leer-Hashtags wie #fyp oder #viral
 - keine Hashtags mit Heilversprechen oder gesundheitsbezogenen Produktaussagen
 
+Ausführliche Regel als Skill: `skill/tiktok-seo-hashtags/SKILL.md`
+
 ## Sammlung (wird anhand der Metricool-Auswertungen ergänzt)
 ### Breit
-- 
+- #produktvorstellung
+- #tagesroutine
 ### Thema
 - 
 ### Produkt
-- 
+- #vilavi
+- #t8mobio
+- #t8extra
+- #metabiotikum

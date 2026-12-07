@@ -33,3 +33,9 @@ Zusätzlich nötig: `ffmpeg`.
 - BiRefNet braucht etwa 8 GB Arbeitsspeicher. Auf schwachen Rechnern bei `u2net` bleiben.
 - Das Modell bria-rmbg wird bewusst nicht verwendet, weil es für kommerzielle Nutzung kostenpflichtig ist.
 - Freigestellte PNGs vor dem Hochladen mit `--hintergrund` als JPEG speichern, TikTok nimmt nur JPEG oder WebP.
+
+## Produkt-Animation
+
+`vorlagen/produkt-animation.html`: 20 Sekunden, schwebende Produktflasche, goldene Ringe, Goldfunken, vier Textabschnitte. Rendern mit
+`python3 render.py video vorlagen/produkt-animation.html ziel.mp4 --sekunden 20`.
+Schriften (Cormorant Garamond, Montserrat, beide SIL Open Font License) liegen in `vendor/fonts/`.
