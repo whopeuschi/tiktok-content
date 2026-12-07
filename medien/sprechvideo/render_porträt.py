@@ -12,11 +12,11 @@ for i in range(n):
     pfad=f'alpha/{i:05d}.png'
     while not (os.path.exists(pfad) and (os.path.exists(f'alpha/{i+1:05d}.png') or i==n-1 or 'fertig' in open('masken.log').read())): time.sleep(2)
     a=cv2.imread(pfad,0).astype(np.float32)/255
-    a=P.guided(f,look.gruen_weg(f,a))
+    a=P.guided(f,P.verbessere_alpha(f,look.gruen_weg(f,a),look.gesicht(f)),r=6)
     g=look.gesicht(f)
     if g is not None: letzte=g
     fg=look.schoen(f,letzte)
-    bg=P.hintergrund(f,a,'#d6c2a8',0.85,1.0)
+    bg=P.hintergrund(f,a,'#d6c2a8',0.97,1.0)
     comp=look.glow(P.zusammen(fg,a,bg))
     si=max(k for k,gg in enumerate(grenzen) if gg<=i)
     prog=(i-grenzen[si])/max(1,ende[si]-grenzen[si]); z=1+0.035*prog
