@@ -1,0 +1,5 @@
+rembg[cpu,cli]
+opencv-python-headless
+pillow
+numpy
+playwright

@@ -28,3 +28,8 @@ Alle Werkzeuge hier sind kostenlos und quelloffen.
 - Remotion braucht zum Rendern Node.js und einen Chrome-Browser auf dem Rechner, auf dem gerendert wird.
 
 Quellen: https://github.com/heygen-com/hyperframes · https://github.com/danielgatis/rembg · https://github.com/remotion-dev/template-three · https://github.com/diffusionstudio/lottie · https://github.com/roscodetech/claude-carousel
+
+
+## Eigene Medien-Werkzeuge
+
+Freistellen, Looks, Textüberlagerung, Qualitätsprüfung und 3D-Rendering liegen in `medien/` (siehe `medien/README.md`).
