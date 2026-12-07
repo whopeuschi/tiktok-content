@@ -4,11 +4,11 @@ import look
 segs=json.load(open('segmente.json'))
 grenzen=[int(round(g['neu']*30)) for g in segs]; ende=[int(round((g['neu']+g['e']-g['s'])*30)) for g in segs]
 so=ort.SessionOptions(); so.intra_op_num_threads=2
-s=ort.InferenceSession('../modelle/rvm_mobilenetv3_fp32.onnx',so,providers=['CPUExecutionProvider'])
+s=ort.InferenceSession('../modelle/rvm_resnet50_fp32.onnx',so,providers=['CPUExecutionProvider'])
 cap=cv2.VideoCapture('basis.mp4'); n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-',
    '-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','neu-video.tmp.mp4'],stdin=subprocess.PIPE)
-ds=np.array([0.3],np.float32); rec=None; letzte=None
+ds=np.array([0.35],np.float32); rec=None; letzte=None
 for i in range(n):
     ok,f=cap.read()
     if not ok: break

@@ -67,14 +67,14 @@ def ts(t):
     return f'{h}:{m:02d}:{s:05.2f}'
 ass=['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','WrapStyle: 0','',
 '[V4+ Styles]','Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-'Style: U,Montserrat,70,&H00FFFFFF,&H00FFFFFF,&H00332A24,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,170,500,1','',
+'Style: U,Montserrat,74,&H00FFFFFF,&H00FFFFFF,&H33332A24,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,90,170,500,1','',
 '[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
 for ci,c in enumerate(chunks):
     nxt=chunks[ci+1][0][0] if ci+1<len(chunks) else 1e9
     for j,w in enumerate(c):
         st=w[0] if j else c[0][0]
         en=c[j+1][0] if j+1<len(c) else min(w[1]+0.15,nxt)
-        txt=' '.join(('{\\c&H3E8AB0&}'+x[2].upper()+'{\\c&HFFFFFF&}') if k==j else x[2].upper() for k,x in enumerate(c))
+        txt=' '.join(('{\\c&H7AC6EE&}'+x[2].upper()+'{\\c&HFFFFFF&}') if k==j else x[2].upper() for k,x in enumerate(c))
         pop='{\\fscx80\\fscy80\\t(0,110,\\fscx100\\fscy100)}' if j==0 else ''
         ass.append(f'Dialogue: 0,{ts(st)},{ts(en)},U,,0,0,0,,{pop}{txt}')
 open('untertitel.ass','w').write('\n'.join(ass))

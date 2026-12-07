@@ -13,4 +13,4 @@ for i,(f,a,b,fin,fout) in enumerate(plan):
 fc.append(f"{last}ass=untertitel.ass,format=yuv420p[v]")
 args+=['-filter_complex',';'.join(fc),'-map','[v]','-map','1:a','-c:v','libx264','-preset','veryfast','-crf','18','-c:a','copy','-movflags','+faststart','-t',str(ENDE),'final-tmp.mp4']
 subprocess.run(args,check=True)
-subprocess.run(['mv','final-tmp.mp4','tiktok-kanalwechsel-v2.mp4'])
+subprocess.run(['mv','final-tmp.mp4','tiktok-kanalwechsel-v3.mp4'])

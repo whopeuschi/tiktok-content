@@ -2,32 +2,15 @@ import numpy as np, cv2
 B,H=1080,1920
 rng=np.random.default_rng(4)
 def hex2bgr(h): h=h.lstrip('#'); return np.array([int(h[4:6],16),int(h[2:4],16),int(h[0:2],16)],np.float32)
-# Hintergrund-Grundbild
+# Hintergrund: ruhiges, gleichmäßig ausgeleuchtetes Studio (ohne dunkle Ränder)
 yy,xx=np.mgrid[0:H,0:B].astype(np.float32)
-oben,unten=hex2bgr('#a99079'),hex2bgr('#5e4c40')
+oben,unten=hex2bgr('#e4d9cb'),hex2bgr('#d3c4b1')
 g=(yy/H)[...,None]; basis=oben*(1-g)+unten*g
-licht=np.exp(-(((xx-860)/520)**2+((yy-420)/560)**2))[...,None]
-basis=basis*(1-0.6*licht)+hex2bgr('#e9d3b4')*0.6*licht
-licht2=np.exp(-(((xx-540)/600)**2+((yy-900)/700)**2))[...,None]
-basis=basis*(1-0.25*licht2)+hex2bgr('#c4a98c')*0.25*licht2
-vign=1-0.18*(((xx-540)/760)**2+((yy-900)/1150)**2)[...,None]
-basis=np.clip(basis*vign,0,255)
-# Bokeh-Ebene (größer, wird langsam verschoben)
-BW,BH=B+400,H+400
-bok=np.zeros((BH,BW,3),np.float32)
-farben=[hex2bgr(c) for c in ('#f3d9a4','#e8c07a','#f7e6c8','#d9a86c','#fff4e2')]
-for _ in range(38):
-    x,y=rng.uniform(0,BW),rng.uniform(0,BH*0.75); r=rng.uniform(25,95); a=rng.uniform(0.18,0.5)
-    c=farben[rng.integers(len(farben))]
-    m=np.zeros((BH,BW),np.float32); cv2.circle(m,(int(x),int(y)),int(r),1.0,-1,cv2.LINE_AA)
-    bok+= (m*a)[...,None]*c
-bok=cv2.GaussianBlur(bok,(0,0),9)
-bokA=np.clip(cv2.cvtColor(bok,cv2.COLOR_BGR2GRAY)/255,0,1)
+halo=np.exp(-(((xx-540)/700)**2+((yy-820)/900)**2))[...,None]
+basis=basis*(1-0.45*halo)+hex2bgr('#efe7dc')*0.45*halo
+basis=np.clip(basis+rng.normal(0,1.2,basis.shape).astype(np.float32),0,255)
 def hintergrund(t):
-    dx=int(200+60*np.sin(t*0.07)); dy=int(200-t*2.2)%200+100
-    b=bok[dy:dy+H,dx:dx+B]; a=bokA[dy:dy+H,dx:dx+B][...,None]
-    out=255-(255-basis)*(255-b*0.45)/255  # Screen: Lichter hellen auf
-    return np.clip(out,0,255)
+    return basis
 # Grünreste (Pflanze) aus der Maske nehmen
 def gruen_weg(fg,pha):
     hsv=cv2.cvtColor(fg,cv2.COLOR_BGR2HSV)
