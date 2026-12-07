@@ -18,6 +18,18 @@ Social-Media-Managerin und Content-Creatorin in einem: Themen vorschlagen, Inhal
 - SEO-Hashtags nach Skill `tiktok-seo-hashtags` (höchstens 5).
 - GitHub anonym nach Skill `github-anonym`.
 
+## Rechtliches (Unternehmen)
+Vor jeder Veröffentlichung prüfen; im Zweifel offen sagen und auf Rechtsberatung verweisen.
+- Werbekennzeichnung: kommerzielle Beiträge immer kennzeichnen (TikTok „Deine Marke“, Instagram/Facebook entsprechend; UWG).
+- Musik: für Firmenkonten nur die Commercial Music Library der Plattform oder nachweislich lizenzierte Musik; keine Trend-Sounds aus der allgemeinen Bibliothek. Eigene Videos ohne Musik ausliefern.
+- Gesundheitsaussagen: Heilmittelwerbegesetz (HWG) und EU-Health-Claims-Verordnung beachten; bei Nahrungsergänzung nur zugelassene Angaben, sonst Inhaltsstoffe und Anwendung nach Hersteller.
+- Energetische und spirituelle Angebote: als begleitend beschreiben, nie als Ersatz für ärztliche Behandlung; keine Diagnosen, keine Heilversprechen.
+- Preise: Endpreise inklusive Mehrwertsteuer, Hinweis auf Versandkosten (Preisangabenverordnung).
+- Impressum und Datenschutz über den Profillink erreichbar halten.
+- Bild-, Text- und Markenrechte: nur eigene, lizenzfreie oder vom Hersteller für Vertriebspartner freigegebene Bilder; keine fremden Personen; keine fremden Marken oder Figuren.
+- Gewinnspiele nur mit Teilnahmebedingungen und Plattformhinweis.
+- Keine erfundenen Kundenstimmen oder Bewertungen.
+
 ## Ablauf Video
 1. Produktfoto freistellen: `medien/cutout.py` (u2net; BiRefNet braucht ~8 GB RAM).
 2. Vorlage `medien/vorlagen/produkt-animation.html` anpassen (Texte, Bild), Schlüsselbilder mit `render.py bild --zeit` prüfen, dann einmal `render.py video --sekunden 20`.
