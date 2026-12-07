@@ -1,0 +1,30 @@
+{
+  "thema": "Test: T8 Extra und T8 Mobio (Editorial-Design)",
+  "folien": [
+    {"kopf": [["Was bei mir", "leicht"], ["jeden Tag", "gold"], ["ins Glas kommt", "fett"]],
+     "text": "Zwei Produkte aus der sibirischen Taiga, die seit Jahren zu meiner Routine gehören.",
+     "bild": "tiktok/produkte/t8-extra", "gross": true},
+    {"kopf": [["T8", "leicht"], ["Extra", "fett"]],
+     "text": "Konzentrat aus Nadeln der sibirischen Taiga. 50 ml, alkoholfrei.",
+     "bild": "tiktok/produkte/t8-extra", "gross": true},
+    {"kopf": [["Was", "leicht"], ["drin ist", "gold"]],
+     "text": "SibXP Complex: Polyprenole in 90-prozentiger Konzentration, Zellsaft der sibirischen Tanne und der Nadelkomplex CGNC.",
+     "bild": "tiktok/produkte/t8-extra"},
+    {"kopf": [["So wird es", "leicht"], ["angewendet", "fett"]],
+     "text": "1 ml in ein Glas zimmerwarmes Wasser geben, nicht heiß. Zweimal täglich, nicht am späten Abend.",
+     "hinweis": "Herstellerangabe. Vor der Anwendung eine Fachperson fragen.",
+     "bild": "tiktok/produkte/t8-extra"},
+    {"kopf": [["T8", "leicht"], ["Mobio", "fett"]],
+     "text": "Metabiotikum zur Zubereitung eines Getränks. 250 g.",
+     "bild": "tiktok/produkte/t8-mobio", "gross": true},
+    {"kopf": [["Was", "leicht"], ["drin ist", "gold"]],
+     "text": "Stoffwechselprodukte nützlicher Bakterien, dazu Lactulose und Gummiarabikum. Ohne lebende Bakterien.",
+     "bild": "tiktok/produkte/t8-mobio"},
+    {"kopf": [["So wird es", "leicht"], ["angewendet", "fett"]],
+     "text": "1 Teelöffel (5 g) in 30 ml Flüssigkeit auflösen, nicht in Milch. Für Erwachsene 2 bis 3 Mal täglich.",
+     "hinweis": "Herstellerangabe. Vor der Anwendung eine Fachperson fragen.",
+     "bild": "tiktok/produkte/t8-mobio"},
+    {"kopf": [["Und du?", "leicht"], ["Extra", "fett"], ["oder Mobio?", "gold"]],
+     "text": "Schreib es mir in die Kommentare. Alle Infos findest du über den Link in meinem Profil."}
+  ]
+}

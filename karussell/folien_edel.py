@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Hochwertiges Editorial-Design für TikTok-Karussells (1080 x 1920, JPEG).
+
+Stil: helles Creme, große Serifenschrift mit Wechsel aus leicht, fett und Gold,
+großes Produktfoto, das weich in den Hintergrund ausläuft. Kostenlos über
+Cloudinary-Transformationen (Free-Tarif).
+
+Aufruf:  python3 folien_edel.py karussell.json
+Felder pro Folie:
+  kopf     Liste von Zeilen [text, stil]; stil = leicht | fett | gold
+  text     (optional) Fließtext
+  bild     (optional) Cloudinary-public_id; gross=true für Produktfolien
+  hinweis  (optional) kleine Zeile, z. B. Herstellerhinweis
+"""
+import json
+import sys
+from urllib.parse import quote
+
+import json as _json
+from pathlib import Path as _Path
+
+_KONFIG = _Path(__file__).resolve().parent.parent / "konfig.json"
+if not _KONFIG.exists():
+    raise SystemExit("konfig.json fehlt. Vorlage: konfig.beispiel.json kopieren und ausfüllen.")
+_K = _json.loads(_KONFIG.read_text(encoding="utf-8"))
+CLOUD = _K["cloud"]
+BASIS = "samples/paper"
+B, H = 1080, 1920
+FARBE = {"grund": "faf6ef", "tinte": "2a2433", "gold": "b08a3e",
+         "text": "4a4356", "leise": "8a8396"}
+SERIF = "Cormorant%20Garamond"
+SANS = "Montserrat"
+KOPF_GROESSE, ZEILE = 128, 140
+RAND = 80
+
+
+def _t(text):
+    return quote(text.replace(",", "%252C").replace("/", "%252F"), safe="%")
+
+
+def _zeile(text, stil, y):
+    gewicht = {"leicht": "_light", "fett": "_bold", "gold": "_bold"}[stil]
+    farbe = FARBE["gold"] if stil == "gold" else FARBE["tinte"]
+    return (f"co_rgb:{farbe},l_text:{SERIF}_{KOPF_GROESSE}{gewicht}:{_t(text)}"
+            f"/fl_layer_apply,g_north_west,x_{RAND},y_{y}")
+
+
+def folie(f, nr, gesamt):
+    t = [f"c_fill,h_{H},w_{B}", f"co_rgb:{FARBE['grund']},e_colorize:100"]
+    bild, gross = f.get("bild"), f.get("gross", False)
+    if bild:
+        groesse = 900 if gross else 820
+        t += [f"l_{bild.replace('/', ':')}",
+              f"c_fill,h_{groesse},w_{groesse}",
+              "e_gradient_fade:symmetric,x_0.3", "e_gradient_fade:symmetric,y_0.3",
+              f"fl_layer_apply,g_south_east,x_{-110 if gross else -120},y_40"]
+    # Kopfzeile: Seitenzahl und Kanal, klein in Gold
+    t.append(f"co_rgb:{FARBE['gold']},l_text:{SANS}_30_bold_letter_spacing_4:"
+             f"{_t(f'{nr:02d} / {gesamt:02d}   ' + _K['absender'].upper())}"
+             f"/fl_layer_apply,g_north_west,x_{RAND},y_170")
+    y = 280
+    for text, stil in f["kopf"]:
+        t.append(_zeile(text, stil, y))
+        y += ZEILE
+    if f.get("text"):
+        y += 50
+        t.append(f"c_fit,co_rgb:{FARBE['gold']},l_text:{SANS}_44:{_t('—')},w_80"
+                 f"/fl_layer_apply,g_north_west,x_{RAND},y_{y}")
+        y += 70
+        t.append(f"c_fit,co_rgb:{FARBE['text']},l_text:{SANS}_44_line_spacing_14:"
+                 f"{_t(f['text'])},w_{820 if not gross else 900}"
+                 f"/fl_layer_apply,g_north_west,x_{RAND},y_{y}")
+    y_hinweis = 1120 if not f.get("text") else 1060
+    if f.get("hinweis"):
+        t.append(f"c_fit,co_rgb:{FARBE['leise']},l_text:{SANS}_28:{_t(f['hinweis'])},w_560"
+                 f"/fl_layer_apply,g_north_west,x_{RAND},y_{y_hinweis}")
+    t += [f"c_crop,g_north_west,h_{H},w_{B}", "f_jpg", "q_auto"]
+    return f"https://res.cloudinary.com/{CLOUD}/image/upload/{'/'.join(t)}/{BASIS}"
+
+
+def main(argv):
+    if len(argv) != 2:
+        sys.exit("Aufruf: python3 folien_edel.py karussell.json")
+    folien = json.load(open(argv[1], encoding="utf-8"))["folien"]
+    if not 1 <= len(folien) <= 35:
+        sys.exit("TikTok erlaubt 1 bis 35 Folien.")
+    for i, f in enumerate(folien, 1):
+        print(folie(f, i, len(folien)))
+
+
+if __name__ == "__main__":
+    main(sys.argv)
