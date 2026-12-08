@@ -11,6 +11,8 @@ Felder pro Folie:
   text     (optional) Fließtext
   bild     (optional) Cloudinary-public_id; gross=true für Produktfolien
   hinweis  (optional) kleine Zeile, z. B. Herstellerhinweis
+  bilder   (optional) Liste von bis zu 3 public_ids, nebeneinander unten
+  ziffer   (optional) große, zarte Zahl unten rechts als Gestaltungselement
 """
 import json
 import sys
@@ -54,6 +56,15 @@ def folie(f, nr, gesamt):
               f"c_fill,h_{groesse},w_{groesse}",
               "e_gradient_fade:symmetric,x_0.3", "e_gradient_fade:symmetric,y_0.3",
               f"fl_layer_apply,g_south_east,x_{-110 if gross else -120},y_40"]
+    for i, b in enumerate(f.get("bilder", [])):
+        # mehrere Produkte nebeneinander im unteren Bereich
+        t += [f"l_{b.replace('/', ':')}", "c_fill,h_460,w_460",
+              "e_gradient_fade:symmetric,x_0.25", "e_gradient_fade:symmetric,y_0.25",
+              f"fl_layer_apply,g_south_west,x_{-60 + i * 340},y_400"]
+    if f.get("ziffer"):
+        # große, zarte Ziffer als ruhiges Gestaltungselement unten rechts
+        t.append(f"co_rgb:{FARBE['gold']},l_text:{SERIF}_900_bold:{_t(f['ziffer'])},o_14"
+                 f"/fl_layer_apply,g_south_east,x_60,y_40")
     # Kopfzeile: Seitenzahl und Kanal, klein in Gold
     t.append(f"co_rgb:{FARBE['gold']},l_text:{SANS}_30_bold_letter_spacing_4:"
              f"{_t(f'{nr:02d} / {gesamt:02d}   ' + _K['absender'].upper())}"
@@ -67,10 +78,12 @@ def folie(f, nr, gesamt):
         t.append(f"c_fit,co_rgb:{FARBE['gold']},l_text:{SANS}_44:{_t('—')},w_80"
                  f"/fl_layer_apply,g_north_west,x_{RAND},y_{y}")
         y += 70
-        t.append(f"c_fit,co_rgb:{FARBE['text']},l_text:{SANS}_44_line_spacing_14:"
+        t.append(f"c_fit,co_rgb:{FARBE['text']},l_text:{SANS}_50_line_spacing_14:"
                  f"{_t(f['text'])},w_{820 if not gross else 900}"
                  f"/fl_layer_apply,g_north_west,x_{RAND},y_{y}")
     y_hinweis = 1120 if not f.get("text") else 1060
+    if f.get("bilder"):
+        y_hinweis = 950
     if f.get("hinweis"):
         t.append(f"c_fit,co_rgb:{FARBE['leise']},l_text:{SANS}_28:{_t(f['hinweis'])},w_560"
                  f"/fl_layer_apply,g_north_west,x_{RAND},y_{y_hinweis}")
