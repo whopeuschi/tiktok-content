@@ -12,6 +12,7 @@ Felder pro Folie:
   bild     (optional) Cloudinary-public_id; gross=true für Produktfolien
   hinweis  (optional) kleine Zeile, z. B. Herstellerhinweis
   bilder   (optional) Liste von bis zu 3 public_ids, nebeneinander unten
+  foto     (optional) Stimmungsfoto (public_id) im unteren Teil, ohne fremde Menschen
   ziffer   (optional) große, zarte Zahl unten rechts als Gestaltungselement
 """
 import json
@@ -56,6 +57,10 @@ def folie(f, nr, gesamt):
               f"c_fill,h_{groesse},w_{groesse}",
               "e_gradient_fade:symmetric,x_0.3", "e_gradient_fade:symmetric,y_0.3",
               f"fl_layer_apply,g_south_east,x_{-110 if gross else -120},y_40"]
+    if f.get("foto"):
+        # Stimmungsfoto im unteren Teil, das nach oben weich in den Grund ausläuft
+        t += [f"l_{f['foto'].replace('/', ':')}", "c_fill,g_auto,h_1150,w_1080",
+              "e_gradient_fade,y_0.45", f"fl_layer_apply,g_south"]
     for i, b in enumerate(f.get("bilder", [])):
         # mehrere Produkte nebeneinander im unteren Bereich
         t += [f"l_{b.replace('/', ':')}", "c_fill,h_460,w_460",
