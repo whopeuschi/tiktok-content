@@ -61,6 +61,23 @@ def folie(f, nr, gesamt):
         # Stimmungsfoto im unteren Teil, das nach oben weich in den Grund ausläuft
         t += [f"l_{f['foto'].replace('/', ':')}", "c_fill,g_auto,h_1150,w_1080",
               "e_gradient_fade,y_0.45", f"fl_layer_apply,g_south"]
+    if f.get("produkte"):
+        # Produktbühne: weiße Fläche im unteren Teil (so groß wie die Fotos der
+        # anderen Folien), darauf bis zu drei freigestellte Produkte, groß im Dreieck
+        t += [f"l_{BASIS.replace('/', ':')}", "c_fill,h_1150,w_1080",
+              "co_rgb:efe8e8,e_colorize:100", "e_gradient_fade,y_0.4",
+              "fl_layer_apply,g_south"]
+        # Hintergrund der Produktfotos ist zartes Grau; die Fläche hat denselben
+        # Ton, und weiche Ränder lassen die Fotos darin aufgehen
+        plaetze = [("g_south_west", 0, 500, 580, 580),
+                   ("g_south_east", 0, 500, 580, 580),
+                   ("g_south", 0, 0, 640, 640)]
+        p = f["produkte"]
+        reihenfolge = [p[0], p[2], p[1]] if len(p) == 3 else p
+        for b, (g, x, y, w, h) in zip(reihenfolge, plaetze):
+            t += [f"l_{b.replace('/', ':')}", f"c_fill,h_{h},w_{w}",
+                  "e_gradient_fade:symmetric,x_0.2", "e_gradient_fade:symmetric,y_0.2",
+                  f"fl_layer_apply,{g},x_{x},y_{y}"]
     for i, b in enumerate(f.get("bilder", [])):
         # mehrere Produkte nebeneinander im unteren Bereich
         t += [f"l_{b.replace('/', ':')}", "c_fill,h_460,w_460",
