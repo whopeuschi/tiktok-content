@@ -69,7 +69,7 @@ PLATFORMS: dict[str, PlatformSpec] = {
         aspects=(_SQUARE, _PORTRAIT),
         default_aspect="1:1",
     ),
-    # Ergänzt für Whope: TikTok-Fotobeiträge (bis 35 Bilder, JPEG/WebP, 9:16)
+    # Ergänzt: TikTok-Fotobeiträge (bis 35 Bilder, JPEG/WebP, 9:16)
     "tiktok": PlatformSpec(
         name="tiktok",
         max_slides=35,
