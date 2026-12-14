@@ -1,0 +1,22 @@
+{
+ "hook": [
+  "So beginnt",
+  "mein Morgen:"
+ ],
+ "produkte": [
+  "Produkt A",
+  "Produkt B",
+  "Produkt C"
+ ],
+ "produkt_zeile": "kommt ins Glas",
+ "fertig": [
+  "Fertig. Mein Glas",
+  "für den Tag."
+ ],
+ "ende": [
+  "Und du?",
+  "Was machst du morgens",
+  "als Erstes?",
+  "Schreib es mir in die Kommentare."
+ ]
+}
