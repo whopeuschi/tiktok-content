@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(vendor/fonts/cormorant-garamond-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Corm;src:url(vendor/fonts/cormorant-garamond-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Corm;src:url(vendor/fonts/cormorant-garamond-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:Mont;src:url(vendor/fonts/montserrat.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0b10}
+.bg{position:absolute;inset:0;overflow:hidden;opacity:0}
+.bg img{position:absolute;transform-origin:50% 50%}
+.tx{position:absolute;left:70px;width:940px;text-align:center;opacity:0;font-family:Corm;color:#fffaf0;
+  text-shadow:0 0 24px rgba(255,214,150,.5),0 2px 10px rgba(30,20,35,.9),0 0 40px rgba(30,20,35,.6);line-height:1.08;padding:40px 10px;border-radius:60px;background:radial-gradient(ellipse at center,rgba(42,30,48,.55) 0%,rgba(42,30,48,.35) 50%,rgba(42,30,48,0) 75%)}
+.w{display:inline-block;opacity:0}
+.gold{color:#ffe7a8}
+.unter{font:600 44px/1.45 Mont;letter-spacing:.06em;color:#fff8ea;text-shadow:0 2px 16px rgba(40,30,20,.7)}
+#rund{position:absolute;left:360px;top:760px;width:360px;height:360px;border-radius:50%;overflow:hidden;opacity:0;
+  border:3px solid rgba(246,221,156,.9);box-shadow:0 0 60px rgba(255,214,150,.8)}
+#rund img{position:absolute;height:360px;left:-122px;top:0}
+#logoBox{position:absolute;left:330px;top:1345px;width:380px;height:130px;border-radius:24px;background:rgba(250,246,239,.9);opacity:0;display:flex;align-items:center;justify-content:center}
+#logoBox img{width:320px}
+canvas{position:absolute;inset:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff6e2;opacity:0;pointer-events:none}
+</style></head>
+<body>
+<div class="bg" id="b0"><img src="bilder/m1.jpg" style="width:1080px;height:1920px;left:0;top:0"></div>
+<div class="bg" id="b1"><img src="bilder/m2_oben.jpg" style="width:2729px;height:1920px;left:-824px;top:0"></div>
+<div class="bg" id="b2"><img src="bilder/merkaba.jpg" style="width:1536px;height:1920px;left:-228px;top:0"></div>
+<div class="bg" id="b3"><img src="bilder/m1.jpg" style="width:3240px;height:5760px;left:-1080px;top:-3780px;filter:blur(1px)"><div style="position:absolute;inset:0;background:rgba(42,30,48,.38)"></div></div>
+<canvas id="geo" width="1080" height="1920"></canvas>
+<canvas id="funken" width="1080" height="1920"></canvas>
+<div id="flash"></div>
+
+<div class="tx" id="t0" style="top:1060px;font-size:100px;font-weight:300">
+ <span class="w">Es</span> <span class="w">gibt</span> <span class="w">Zeiten,</span><br><span class="w">da</span> <span class="w">ruft</span> <span class="w">dich</span> <span class="w gold" style="font-style:italic">das</span> <span class="w gold" style="font-style:italic">Licht.</span></div>
+<div class="tx" id="t1" style="top:1020px;font-size:100px;font-weight:300">
+ <span class="w">Dein</span> <span class="w gold" style="font-weight:600">Lichtkörper</span><br><span class="w">erinnert</span> <span class="w">sich,</span><br><span class="w" style="font-style:italic">wer</span> <span class="w" style="font-style:italic">du</span> <span class="w" style="font-style:italic">wirklich</span> <span class="w" style="font-style:italic">bist.</span></div>
+<div class="tx" id="t2" style="top:170px;font-size:100px;font-weight:300">
+ <span class="w">Deine</span> <span class="w gold" style="font-weight:600">Merkaba</span><br><span class="w">beginnt</span> <span class="w">zu</span> <span class="w" style="font-style:italic">leuchten.</span></div>
+<div class="tx" id="t3" style="top:200px">
+ <div style="font-size:124px;font-weight:600"><span class="w gold">Lichtkörper</span><br><span class="w gold">erwachen</span></div>
+ <div class="unter" style="margin-top:26px"><span class="w">28</span> <span class="w">Tage</span> <span class="w">tägliche</span> <span class="w">Lichtübertragung</span><br><span class="w">über</span> <span class="w">die</span> <span class="w">Ferne</span></div>
+</div>
+<div id="rund"><img src="bilder/portrait.jpg"></div>
+<div class="tx unter" id="t4" style="top:1135px;font-size:40px;left:120px;width:780px;padding:20px 0">Zusatzzeile<br>Preis inkl. MwSt.</div>
+<div id="logoBox"><img src="bilder/logo_t.png"></div>
+<script>
+const SZ=[[0,5],[5,10.2],[10.2,15.6],[15.6,24]];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=s=>document.querySelector(s);
+const bgs=[0,1,2,3].map(i=>$('#b'+i)), txs=[0,1,2,3].map(i=>$('#t'+i));
+const geo=$('#geo').getContext('2d'), fx=$('#funken').getContext('2d');
+let s=9; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const F=[...Array(80)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:1+rnd()*3.5,v:-(20+rnd()*55),p:rnd()*6.28,a:.3+rnd()*.6}));
+// Kamera: [scale0, scale1, ty0, ty1]
+const K=[[1.0,1.12,-60,40],[1.1,1.0,40,0],[1.18,1.0,0,0],[1.0,1.08,0,0]];
+function blume(cx,cy,r,rot,alpha){
+  geo.save(); geo.translate(cx,cy); geo.rotate(rot); geo.strokeStyle=`rgba(255,226,160,${alpha})`; geo.lineWidth=1.6;
+  geo.beginPath(); geo.arc(0,0,r,0,6.283); geo.stroke();
+  for(let k=0;k<6;k++){const a=k*Math.PI/3; geo.beginPath(); geo.arc(Math.cos(a)*r/2,Math.sin(a)*r/2,r/2,0,6.283); geo.stroke();}
+  geo.beginPath(); geo.arc(0,0,r/2,0,6.283); geo.stroke();
+  geo.beginPath(); geo.arc(0,0,r*1.12,0,6.283); geo.stroke(); geo.restore();
+}
+function stern(cx,cy,r,rot,alpha){
+  geo.save(); geo.translate(cx,cy); geo.rotate(rot); geo.strokeStyle=`rgba(255,232,175,${alpha})`; geo.lineWidth=2;
+  for(const off of [0,Math.PI]){geo.beginPath(); for(let k=0;k<3;k++){const a=off-Math.PI/2+k*2*Math.PI/3; const x=Math.cos(a)*r,y=Math.sin(a)*r; k?geo.lineTo(x,y):geo.moveTo(x,y);} geo.closePath(); geo.stroke();}
+  geo.restore();
+}
+window.__setzeZeit=function(t){
+  for(let i=0;i<4;i++){
+    const [a,b]=SZ[i]; const ein=i===0?eo(t/1.0):eio((t-a+0.5)/1.0), aus=i<3?eio((t-b+0.5)/1.0):0;
+    bgs[i].style.opacity=clamp(ein-aus);
+    const p=clamp((t-a+0.5)/(b-a+1)); const k=K[i];
+    bgs[i].firstElementChild.style.transform=`translateY(${k[2]+(k[3]-k[2])*p}px) scale(${k[0]+(k[1]-k[0])*p})`;
+    const tin=eo((t-a-0.5)/0.6), tout=i<3?eio((t-b+0.8)/0.5):0;
+    txs[i].style.opacity=clamp(tin-tout);
+    [...txs[i].querySelectorAll('.w')].forEach((w,j)=>{const e=eo((t-a-0.6-j*0.17)/0.8);
+      w.style.opacity=e; w.style.filter=`blur(${(1-e)*10}px)`; w.style.transform=`translateY(${(1-e)*18}px) scale(${0.96+0.04*e})`;});
+  }
+  // Lichtblitz beim Übergang zur Merkaba
+  const fl=Math.max(0,1-Math.abs(t-10.0)/0.45)*0.75; $('#flash').style.opacity=fl;
+  // Heilige Geometrie
+  geo.clearRect(0,0,1080,1920);
+  const g1=clamp(eo((t-0.8)/1.5)-eio((t-4.6)/1)); if(g1>0) blume(540,700,300,t*0.15,0.35*g1);
+  const g2=clamp(eo((t-5.5)/1.5)-eio((t-9.7)/1)); if(g2>0){blume(540,560,330,-t*0.12,0.3*g2);}
+  const g3=clamp(eo((t-10.4)/1.2)-eio((t-15.1)/1));
+  if(g3>0){const pulse=1+0.04*Math.sin(t*3); stern(540,1050,430*pulse,t*0.25,0.55*g3); stern(540,1050,470*pulse,-t*0.18,0.25*g3);
+    const gr=geo.createRadialGradient(540,1050,0,540,1050,520); gr.addColorStop(0,`rgba(255,240,200,${0.35*g3*(0.7+0.3*Math.sin(t*3))})`); gr.addColorStop(1,'rgba(255,240,200,0)');
+    geo.fillStyle=gr; geo.fillRect(0,0,1080,1920);}
+  const g4=eo((t-16)/1.5); if(g4>0) blume(540,940,260,t*0.1,0.45*g4);
+  // Ende
+  const te=t-15.6;
+  [['#rund',1.2],['#t4',2.2],['#logoBox',3.0]].forEach(([id,d])=>{const e=eo((te-d)/1); const el=$(id); el.style.opacity=e;
+    el.style.transform=id==='#rund'?`scale(${0.9+0.1*e})`:`translateY(${(1-e)*24}px)`;});
+  // aufsteigendes Licht
+  fx.clearRect(0,0,1080,1920);
+  for(const f of F){const yy=((f.y+f.v*t)%1920+1920)%1920, xx=f.x+Math.sin(t*0.8+f.p)*26;
+    const tw=.5+.5*Math.sin(t*2.4+f.p*3);
+    const gg=fx.createRadialGradient(xx,yy,0,xx,yy,f.r*3.5);
+    gg.addColorStop(0,`rgba(255,236,190,${f.a*tw*clamp(t/1.2)})`); gg.addColorStop(1,'rgba(255,236,190,0)');
+    fx.fillStyle=gg; fx.beginPath(); fx.arc(xx,yy,f.r*3.5,0,6.283); fx.fill();}
+};
+const imgs=[...document.images];
+Promise.all([document.fonts.ready,...imgs.map(i=>new Promise(r=>i.complete?r():i.onload=r))])
+ .then(()=>document.fonts.load('300 40px Corm')).then(()=>{window.__setzeZeit(0);window.__bereit=true});
+</script></body></html>

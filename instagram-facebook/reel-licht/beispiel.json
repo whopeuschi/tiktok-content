@@ -1,0 +1,9 @@
+{
+  "dauer": 21,
+  "grenzen": [0, 5.5, 11],
+  "szenen": [
+    {"bild": "szene1.jpg", "top": 200, "text": "In der längsten|Nacht des Jahres|kehrt das Licht|zurück.", "gold": ["Licht"], "kamera": [1.0, 1.1, 0, 40]},
+    {"bild": "szene2.jpg", "top": 1000, "text": "Auch in dir|darf es jetzt|heller werden.", "gold": ["heller"], "kamera": [1.12, 1.0, 30, 0]}
+  ],
+  "ende": {"bild": "szene2.jpg", "titel": ["Überschrift", "Zeile zwei"], "zeilen": "Kurzer Satz,<br>zweite Zeile"}
+}
